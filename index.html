@@ -35,9 +35,11 @@ input[type="text"],input[type="password"]{flex:1;min-width:200px;padding:10px 14
 .entry-text{flex:1;word-break:break-word}.entry-item.done .entry-text{text-decoration:line-through;color:var(--text-muted)}.entry-item.migrated .entry-text{color:var(--text-muted);font-style:italic}
 .entry-actions{display:flex;gap:4px}.icon-btn{padding:4px 8px;font-size:.8rem;border:none;background:transparent;color:var(--text-muted)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--text-muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}
-.habit-wrapper{overflow-x:auto}.habit-table{width:100%;border-collapse:collapse;font-size:.85rem}
-.habit-table th,.habit-table td{border:1px solid var(--border);padding:6px 4px;text-align:center}
-.habit-table th:first-child,.habit-table td:first-child{text-align:left;padding:8px 10px;min-width:130px;position:sticky;left:0;background:var(--surface);z-index:1}
+.habit-wrapper{overflow:auto;max-height:70vh;border:1px solid var(--border);border-radius:8px}.habit-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem}
+.habit-table th,.habit-table td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px 4px;text-align:center}
+.habit-table thead th{position:sticky;top:0;background:var(--surface);z-index:2}
+.habit-table th:first-child,.habit-table td:first-child{text-align:left;padding:8px 10px;min-width:140px;position:sticky;left:0;background:var(--surface);z-index:3}
+.habit-table thead th:first-child{z-index:4}
 .habit-cell{cursor:pointer;min-width:26px;height:28px;user-select:none}.habit-cell.checked{background:var(--success);color:#fff;font-weight:700}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
 .stat-box{background:var(--bg);padding:16px;border-radius:10px;border:1px solid var(--border);text-align:center}
