@@ -4,14 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <title>Мой Bullet Journal</title>
 <style>
 :root{--bg:#f7f5f0;--surface:#ffffff;--text:#2c2b29;--text-muted:#7a766e;--border:#e2ddd3;--accent:#3d5a80;--accent-light:#e8eef5;--success:#2a9d8f;--warning:#e76f51;--dot-color:#dcd7cd}
 [data-theme="dark"]{--bg:#18181b;--surface:#242429;--text:#e4e4e7;--text-muted:#9ca3af;--border:#383842;--accent:#60a5fa;--accent-light:#1e293b;--success:#34d399;--warning:#fb923c;--dot-color:#2e2e36}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(var(--dot-color) 1px,transparent 1px);background-size:20px 20px;color:var(--text);line-height:1.5;padding-bottom:80px;transition:.2s}
-.container{max-width:900px;margin:0 auto;padding:16px}
+.container{max-width:1300px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;background:var(--surface);padding:14px 20px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;gap:10px}
 .logo{font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:8px}
 .sync-badge{font-size:.75rem;padding:3px 8px;border-radius:12px;background:var(--accent-light);color:var(--accent);font-weight:600}
@@ -40,7 +39,7 @@ input[type="text"],input[type="password"]{flex:1;min-width:200px;padding:10px 14
 .habit-table thead th{position:sticky;top:0;background:var(--surface);z-index:2}
 .habit-table th:first-child,.habit-table td:first-child{text-align:left;padding:8px 10px;min-width:140px;position:sticky;left:0;background:var(--surface);z-index:3}
 .habit-table thead th:first-child{z-index:4}
-.habit-cell{cursor:pointer;min-width:26px;height:28px;user-select:none}.habit-cell.checked{background:var(--success);color:#fff;font-weight:700}
+.habit-cell{cursor:pointer;min-width:22px;height:28px;user-select:none}.habit-cell.checked{background:var(--success);color:#fff;font-weight:700}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
 .stat-box{background:var(--bg);padding:16px;border-radius:10px;border:1px solid var(--border);text-align:center}
 .stat-num{font-size:1.8rem;font-weight:800;color:var(--accent)}.stat-label{font-size:.85rem;color:var(--text-muted);margin-top:4px}
@@ -53,7 +52,7 @@ textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--border)
 .form-field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}.form-field input{width:100%}
 .hidden{display:none!important}
 @media(max-width:600px){.container{padding:10px}header{padding:12px}.nav-tabs{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);margin:0;padding:8px;z-index:100;border-radius:0}.nav-tab{padding:8px 6px;font-size:.8rem;border:none}}
-@media print{body{background:#fff!important;color:#000!important;padding:0}header,.nav-tabs,.input-group,.icon-btn,.no-print,.date-bar button{display:none!important}.container{max-width:100%;padding:0}.card{border:1px solid #000;box-shadow:none;break-inside:avoid;margin-bottom:15px}#tab-daily,#tab-habits,#tab-month{display:block!important}#tab-stats{display:none!important}.print-header{display:block!important;text-align:center;margin-bottom:15px;font-size:1.4rem;font-weight:700}.habit-cell.checked{background:#ccc!important;color:#000!important;-webkit-print-color-adjust:exact}}
+@media print{@page{size:A4 portrait;margin:8mm}body{background:#fff!important;color:#000!important;padding:0;zoom:.68;font-size:11px}header,.nav-tabs,.input-group,.icon-btn,.no-print,.date-bar button,.legend{display:none!important}.container{max-width:100%!important;padding:0;margin:0}.card{border:1px solid #000;box-shadow:none;break-inside:avoid;padding:8px 12px;margin-bottom:8px}.section-title{margin-bottom:6px;font-size:.95rem}.date-bar{padding:4px 8px;margin-bottom:6px;background:none!important;border-bottom:1px solid #ccc}.entry-item{padding:3px 4px}#tab-daily,#tab-habits,#tab-month{display:block!important}#tab-stats{display:none!important}.print-header{display:block!important;text-align:center;margin-bottom:8px;font-size:1.1rem;font-weight:700}.habit-wrapper{overflow:visible!important;max-height:none!important;border:none!important}.habit-table th,.habit-table td{padding:2px 1px;font-size:9px;min-width:0!important}.habit-table th:first-child,.habit-table td:first-child{min-width:90px!important;padding:2px 4px}.habit-cell{height:16px}.habit-cell.checked{background:#ccc!important;color:#000!important;-webkit-print-color-adjust:exact}textarea{min-height:45px!important;height:auto!important;padding:4px;font-size:10px;border:none}}
 .print-header{display:none}
 </style>
 </head>
@@ -63,8 +62,8 @@ textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--border)
   <header>
     <div class="logo">📓 Мой BuJo <span id="syncStatus" class="sync-badge" onclick="openCloudModal()" style="cursor:pointer">Локально</span></div>
     <div class="header-actions">
-      <button onclick="pullFromGitHub(true)" id="syncNowBtn" class="hidden" title="Обновить">🔄</button>
-      <button onclick="openCloudModal()">🐙 GitHub Sync</button>
+      <button onclick="pullFromCloud(true)" id="syncNowBtn" class="hidden" title="Обновить">🔄</button>
+      <button onclick="openCloudModal()">⚡ Supabase Sync</button>
       <button onclick="toggleTheme()">🌓</button>
       <button onclick="window.print()">🖨️ PDF</button>
     </div>
@@ -114,28 +113,28 @@ textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--border)
 </div>
 <div id="cloudModal" class="modal-backdrop hidden">
   <div class="modal">
-    <div class="section-title"><span>🐙 Синхронизация через GitHub</span><button class="icon-btn" onclick="closeCloudModal()">✕</button></div>
-    <p>Вставьте ваш <b>GitHub Token</b> (с правом <code>gist</code>). Приложение само найдёт или создаст приватное хранилище на вашем аккаунте.</p>
-    <div class="form-field"><label>Personal Access Token (ghp_...):</label><input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button onclick="disconnectCloud()" style="color:var(--warning)">Отключить</button><button class="primary" onclick="connectGitHub()">Подключить</button></div>
+    <div class="section-title"><span>⚡ Синхронизация Supabase</span><button class="icon-btn" onclick="closeCloudModal()">✕</button></div>
+    <p>Вставьте <b>Project URL</b> и <b>anon public key</b> из настроек вашего проекта Supabase. Введите те же данные на телефоне для автоматической синхронизации.</p>
+    <div class="form-field"><label>Project URL:</label><input type="text" id="sbUrlInput" placeholder="https://supabase.co"></div>
+    <div class="form-field"><label>Anon Public Key:</label><input type="password" id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button onclick="disconnectCloud()" style="color:var(--warning)">Отключить</button><button class="primary" onclick="connectSupabase()">Подключить</button></div>
   </div>
 </div>
 <script>
-const GIST_FILENAME='my_bujo_database.json',GIST_DESC='My Private Bullet Journal Data';
 let data=JSON.parse(localStorage.getItem('my_bujo_data'))||{entries:{},habits:['Зарядка / Спорт','Чтение','Вода 2л'],habitLogs:{},monthGoals:'',collections:'',theme:'light',updatedAt:0};
-let ghConfig=JSON.parse(localStorage.getItem('my_bujo_gh'))||{token:'',gistId:''};
+let sbConfig=JSON.parse(localStorage.getItem('my_bujo_sb'))||{url:'',key:''};
 let currentType='task',syncTimeout=null;
 const dateInput=document.getElementById('currentDate');
 dateInput.valueAsDate=new Date();
 if(data.theme==='dark')document.documentElement.setAttribute('data-theme','dark');
 function setStatus(t,c=''){const b=document.getElementById('syncStatus');b.innerText=t;b.className='sync-badge '+c;}
-function saveData(s=false){data.updatedAt=Date.now();localStorage.setItem('my_bujo_data',JSON.stringify(data));if(!s&&ghConfig.token&&ghConfig.gistId){setStatus('🐙 Сохранение...');clearTimeout(syncTimeout);syncTimeout=setTimeout(pushToGitHub,1000);}}
-function openCloudModal(){document.getElementById('ghTokenInput').value=ghConfig.token||'';document.getElementById('cloudModal').classList.remove('hidden');}
+function saveData(s=false){data.updatedAt=Date.now();localStorage.setItem('my_bujo_data',JSON.stringify(data));if(!s&&sbConfig.url&&sbConfig.key){setStatus('⚡ Сохранение...');clearTimeout(syncTimeout);syncTimeout=setTimeout(pushToCloud,800);}}
+function openCloudModal(){document.getElementById('sbUrlInput').value=sbConfig.url||'';document.getElementById('sbKeyInput').value=sbConfig.key||'';document.getElementById('cloudModal').classList.remove('hidden');}
 function closeCloudModal(){document.getElementById('cloudModal').classList.add('hidden');}
-function disconnectCloud(){ghConfig={token:'',gistId:''};localStorage.removeItem('my_bujo_gh');document.getElementById('syncNowBtn').classList.add('hidden');setStatus('Локально');closeCloudModal();}
-async function connectGitHub(){const token=document.getElementById('ghTokenInput').value.trim();if(!token){alert('Введите GitHub токен');return;}ghConfig.token=token;setStatus('🐙 Поиск базы...');try{const r=await fetch('https://github.com',{headers:{'Authorization':`token ${token}`}});if(!r.ok)throw new Error('Неверный токен или нет доступа к GitHub');const g=await r.json(),ex=g.find(x=>x.files&&x.files[GIST_FILENAME]);if(ex){ghConfig.gistId=ex.id;localStorage.setItem('my_bujo_gh',JSON.stringify(ghConfig));await pullFromGitHub(true);}else{const c=await fetch('https://github.com',{method:'POST',headers:{'Authorization':`token ${token}`,'Content-Type':'application/json'},body:JSON.stringify({description:GIST_DESC,public:false,files:{[GIST_FILENAME]:{content:JSON.stringify(data,null,2)}}})});if(!c.ok)throw new Error('Не удалось создать хранилище. Проверьте галочку gist у токена.');const cr=await c.json();ghConfig.gistId=cr.id;localStorage.setItem('my_bujo_gh',JSON.stringify(ghConfig));}document.getElementById('syncNowBtn').classList.remove('hidden');setStatus('🐙 Синхронизировано','ok');closeCloudModal();}catch(e){setStatus('🐙 Ошибка','error');alert(e.message);}}
-async function pushToGitHub(){if(!ghConfig.token||!ghConfig.gistId)return;try{const r=await fetch(`https://github.com/${ghConfig.gistId}`,{method:'PATCH',headers:{'Authorization':`token ${ghConfig.token}`,'Content-Type':'application/json'},body:JSON.stringify({files:{[GIST_FILENAME]:{content:JSON.stringify(data,null,2)}}})});if(!r.ok)throw new Error();setStatus('🐙 Синхронизировано','ok');}catch(e){setStatus('🐙 Ошибка сети','error');}}
-async function pullFromGitHub(f=false){if(!ghConfig.token||!ghConfig.gistId)return;setStatus('🐙 Загрузка...');try{const r=await fetch(`https://github.com/${ghConfig.gistId}`,{headers:{'Authorization':`token ${ghConfig.token}`},cache:'no-store'});if(!r.ok)throw new Error();const g=await r.json(),rd=JSON.parse(g.files[GIST_FILENAME].content);if(f||(rd.updatedAt&&rd.updatedAt>(data.updatedAt||0))){data=rd;localStorage.setItem('my_bujo_data',JSON.stringify(data));refreshUI();}setStatus('🐙 Синхронизировано','ok');}catch(e){setStatus('🐙 Ошибка сети','error');}}
+function disconnectCloud(){sbConfig={url:'',key:''};localStorage.removeItem('my_bujo_sb');document.getElementById('syncNowBtn').classList.add('hidden');setStatus('Локально');closeCloudModal();}
+async function connectSupabase(){const u=document.getElementById('sbUrlInput').value.trim().replace(/\/$/,''),k=document.getElementById('sbKeyInput').value.trim();if(!u||!k){alert('Заполните оба поля');return;}sbConfig={url:u,key:k};localStorage.setItem('my_bujo_sb',JSON.stringify(sbConfig));await pullFromCloud(true);document.getElementById('syncNowBtn').classList.remove('hidden');closeCloudModal();}
+async function pushToCloud(){if(!sbConfig.url||!sbConfig.key)return;try{const r=await fetch(`${sbConfig.url}/rest/v1/bujo_sync`,{method:'POST',headers:{'apikey':sbConfig.key,'Authorization':`Bearer ${sbConfig.key}`,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({id:'main_user',data:data,updated_at:data.updatedAt})});if(!r.ok)throw new Error();setStatus('⚡ Синхронизировано','ok');}catch(e){setStatus('⚡ Ошибка сети','error');}}
+async function pullFromCloud(f=false){if(!sbConfig.url||!sbConfig.key)return;setStatus('⚡ Загрузка...');try{const r=await fetch(`${sbConfig.url}/rest/v1/bujo_sync?id=eq.main_user&select=*`,{headers:{'apikey':sbConfig.key,'Authorization':`Bearer ${sbConfig.key}`},cache:'no-store'});if(!r.ok)throw new Error();const rows=await r.json();if(rows.length&&rows[0].data){const rd=rows[0].data;if(f||(rd.updatedAt&&rd.updatedAt>(data.updatedAt||0))){data=rd;localStorage.setItem('my_bujo_data',JSON.stringify(data));refreshUI();}}else if(f){await pushToCloud();}setStatus('⚡ Синхронизировано','ok');}catch(e){setStatus('⚡ Ошибка сети','error');alert('Не удалось подключиться к Supabase. Проверьте URL, ключ и SQL-таблицу.');}}
 function refreshUI(){if(data.theme==='dark')document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');document.getElementById('monthGoals').value=data.monthGoals||'';document.getElementById('collectionsNote').value=data.collections||'';renderDaily();renderHabits();renderStats();}
 function toggleTheme(){data.theme=data.theme==='light'?'dark':'light';refreshUI();saveData();}
 function switchTab(t,b){document.querySelectorAll('.tab-content').forEach(e=>e.classList.add('hidden'));document.querySelectorAll('.nav-tab').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+t).classList.remove('hidden');b.classList.add('active');if(t==='habits')renderHabits();if(t==='stats')renderStats();}
@@ -153,7 +152,9 @@ function renderHabits(){const d=new Date(dateInput.value),y=d.getFullYear(),m=d.
 function saveNotes(){data.monthGoals=document.getElementById('monthGoals').value;data.collections=document.getElementById('collectionsNote').value;saveData();}
 function renderStats(){let tot=0,dn=0,mg=0;Object.values(data.entries).forEach(dl=>dl.forEach(x=>{if(x.type==='task'){tot++;if(x.status==='done')dn++;if(x.status==='migrated')mg++;}}));document.getElementById('statTotalTasks').innerText=tot;document.getElementById('statDoneTasks').innerText=dn;document.getElementById('statMigratedTasks').innerText=mg;document.getElementById('statCompletionRate').innerText=(tot>0?Math.round((dn/tot)*100):0)+'%';const mk=dateInput.value.slice(0,7),d=new Date(dateInput.value),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),ct=document.getElementById('habitStatsList');ct.innerHTML='';if(!data.habits.length){ct.innerHTML='<p style="color:var(--text-muted);">Привычки пока не добавлены.</p>';return;}data.habits.forEach(hb=>{const c=(data.habitLogs[mk]&&data.habitLogs[mk][hb])?data.habitLogs[mk][hb].length:0,p=Math.round((c/dim)*100);ct.innerHTML+=`<div class="bar-row"><div class="bar-label"><span>${escapeHtml(hb)}</span><span>${c} / ${dim} дн. (${p}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${p}%"></div></div></div>`;});}
 function escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
-refreshUI();if(ghConfig.token&&ghConfig.gistId){document.getElementById('syncNowBtn').classList.remove('hidden');pullFromGitHub();}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ghConfig.token&&ghConfig.gistId)pullFromGitHub();});
+refreshUI();
+if(sbConfig.url&&sbConfig.key){document.getElementById('syncNowBtn').classList.remove('hidden');pullFromCloud();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sbConfig.url&&sbConfig.key)pullFromCloud();});
 </script>
 </body>
 </html>
