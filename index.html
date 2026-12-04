@@ -65,7 +65,10 @@ textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--border)
       <button onclick="pullFromCloud(true)" id="syncNowBtn" class="hidden" title="Обновить">🔄</button>
       <button onclick="openCloudModal()">⚡ Supabase Sync</button>
       <button onclick="toggleTheme()">🌓</button>
-      <button onclick="window.print()">🖨️ PDF</button>
+      <button onclick="exportBackup()" title="Сохранить архив">💾</button>
+<button onclick="document.getElementById('importFile').click()" title="Восстановить из архива">📂</button>
+<input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
+<button onclick="window.print()">🖨️ PDF</button>
     </div>
   </header>
   <nav class="nav-tabs">
@@ -154,6 +157,8 @@ function escapeHtml(t){const d=document.createElement('div');d.textContent=t;ret
 refreshUI();
 if(sbConfig.url&&sbConfig.key){document.getElementById('syncNowBtn').classList.remove('hidden');pullFromCloud();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sbConfig.url&&sbConfig.key)pullFromCloud();});
+  function exportBackup(){const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`bujo-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.entries||!d.habits)throw new Error();if(confirm('Заменить текущие записи данными из архива?')){data=d;saveData();refreshUI();alert('Архив восстановлен!');}}catch(err){alert('Ошибка: неверный файл архива.');}e.target.value='';};r.readAsText(f);}
 </script>
 </body>
 </html>
