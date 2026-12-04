@@ -96,9 +96,13 @@ textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--border)
       <div class="habit-wrapper"><table class="habit-table" id="habitTable"></table></div>
     </div>
   </section>
-  <section id="tab-month" class="tab-content hidden">
+    <section id="tab-month" class="tab-content hidden">
     <div class="card"><div class="section-title">🎯 Главные цели на месяц</div><textarea id="monthGoals" placeholder="Запишите 3-5 главных фокусов на этот месяц..." oninput="saveNotes()"></textarea></div>
-    <div class="card"><div class="section-title">📚 Коллекции (Книги, фильмы, идеи)</div><textarea id="collectionsNote" placeholder="Свободное пространство для ваших списков..." oninput="saveNotes()"></textarea></div>
+    <div class="card">
+      <div class="section-title">📚 Мои коллекции</div>
+      <div class="input-group no-print"><input type="text" id="newColInput" placeholder="Название коллекции (Книги, Фильмы, Идеи)..." onkeypress="if(event.key==='Enter')addCollection()"><button class="primary" onclick="addCollection()">+ Создать</button></div>
+      <div id="collectionsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px"></div>
+    </div>
   </section>
   <section id="tab-stats" class="tab-content hidden">
     <div class="card">
