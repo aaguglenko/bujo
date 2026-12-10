@@ -52,7 +52,7 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .type-selector { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .type-btn { border: none; border-radius: 0; padding: 10px 14px; font-weight: 700; font-size: 1.1rem; }
 .type-btn.selected { background: var(--accent); color: #fff; }
-input[type="text"], input[type="password"] { flex: 1; min-width: 180px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 1rem; }
+input[type="text"] { flex: 1; min-width: 180px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 1rem; }
 .entry-list { list-style: none; }
 .entry-item { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
 .entry-item:last-child { border-bottom: none; }
@@ -82,7 +82,6 @@ input[type="text"], input[type="password"] { flex: 1; min-width: 180px; padding:
 textarea { width: 100%; min-height: 130px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-family: inherit; font-size: .95rem; resize: vertical; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
 .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 480px; width: 100%; }
-.modal p { font-size: .9rem; color: var(--text-muted); margin-bottom: 12px; }
 .form-field { margin-bottom: 14px; }
 .form-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
 .form-field input { width: 100%; }
@@ -119,10 +118,9 @@ textarea { width: 100%; min-height: 130px; padding: 12px; border: 1px solid var(
 <div class="container">
   <div class="print-header">Мой Bullet Journal — Лист планирования</div>
   <header>
-    <div class="logo">📓 Мой BuJo <span id="syncStatus" class="sync-badge" onclick="openCloudModal()" style="cursor:pointer">Локально</span></div>
+    <div class="logo">📓 Мой BuJo <span id="syncStatus" class="sync-badge">⚡ Подключение...</span></div>
     <div class="header-actions">
-      <button onclick="pullFromCloud(true)" id="syncNowBtn" class="hidden" title="Обновить">🔄</button>
-      <button onclick="openCloudModal()">⚡ Supabase</button>
+      <button onclick="pullFromCloud(true)" title="Обновить из облака">🔄</button>
       <button onclick="toggleTheme()" title="Тема">🌓</button>
       <button onclick="exportBackup()" title="Скачать архив">💾</button>
       <button onclick="document.getElementById('importFile').click()" title="Загрузить архив">📂</button>
@@ -155,7 +153,6 @@ textarea { width: 100%; min-height: 130px; padding: 12px; border: 1px solid var(
       <div class="habit-wrapper"><table class="habit-table" id="habitTable"></table></div>
     </div>
   </section>
-
   <section id="tab-month" class="tab-content hidden">
     <div class="card">
       <div class="section-title">🎯 Главные цели на месяц</div>
@@ -185,18 +182,6 @@ textarea { width: 100%; min-height: 130px; padding: 12px; border: 1px solid var(
     </div>
   </section>
 </div>
-<div id="cloudModal" class="modal-backdrop hidden">
-  <div class="modal">
-    <div class="section-title"><span>⚡ Синхронизация Supabase</span><button class="icon-btn" onclick="closeCloudModal()">✕</button></div>
-    <p>Вставьте <b>Project URL</b> и <b>Publishable / Anon Key</b> из настроек Supabase. Введите те же данные на телефоне для синхронизации.</p>
-    <div class="form-field"><label>Project URL:</label><input type="text" id="sbUrlInput" placeholder="https://supabase.co"></div>
-    <div class="form-field"><label>Publishable / Anon Key:</label><input type="password" id="sbKeyInput" placeholder="sb_publishable_..."></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
-      <button onclick="disconnectCloud()" style="color:var(--warning)">Отключить</button>
-      <button class="primary" onclick="connectSupabase()">Подключить</button>
-    </div>
-  </div>
-</div>
 <div id="bulkModal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="section-title"><span>📋 Добавить коллекцию списком</span><button class="icon-btn" onclick="document.getElementById('bulkModal').classList.add('hidden')">✕</button></div>
@@ -215,7 +200,11 @@ let data = JSON.parse(localStorage.getItem('my_bujo_data')) || {
   theme: 'light',
   updatedAt: 0
 };
-let sbConfig = { url: 'https://viqdjiqivjgshukmwkbx.supabase.co', key: 'sb_publishable_1t5JNEtZ7JuohIaGxdHLqQ_68nsylPT' };
+const sbConfig = {
+  url: 'https://supabase.co',
+  key: 'sb_publishable_1t5JNEtZ7JuohIaGxdHLqQ_68nsylPT'
+};
+localStorage.removeItem('my_bujo_sb');
 let currentType = 'task';
 let syncTimeout = null;
 
@@ -232,44 +221,14 @@ function setStatus(t, c = '') {
 function saveData(silent = false) {
   data.updatedAt = Date.now();
   localStorage.setItem('my_bujo_data', JSON.stringify(data));
-  if (!silent && sbConfig.url && sbConfig.key) {
+  if (!silent) {
     setStatus('⚡ Сохранение...');
     clearTimeout(syncTimeout);
     syncTimeout = setTimeout(pushToCloud, 800);
   }
 }
 
-function openCloudModal() {
-  document.getElementById('sbUrlInput').value = sbConfig.url || '';
-  document.getElementById('sbKeyInput').value = sbConfig.key || '';
-  document.getElementById('cloudModal').classList.remove('hidden');
-}
-
-function closeCloudModal() {
-  document.getElementById('cloudModal').classList.add('hidden');
-}
-
-function disconnectCloud() {
-  sbConfig = { url: '', key: '' };
-  localStorage.removeItem('my_bujo_sb');
-  document.getElementById('syncNowBtn').classList.add('hidden');
-  setStatus('Локально');
-  closeCloudModal();
-}
-
-async function connectSupabase() {
-  const u = document.getElementById('sbUrlInput').value.trim().replace(/\/$/, '');
-  const k = document.getElementById('sbKeyInput').value.trim();
-  if (!u || !k) { alert('Заполните оба поля'); return; }
-  sbConfig = { url: u, key: k };
-  localStorage.setItem('my_bujo_sb', JSON.stringify(sbConfig));
-  await pullFromCloud(true);
-  document.getElementById('syncNowBtn').classList.remove('hidden');
-  closeCloudModal();
-}
-
 async function pushToCloud() {
-  if (!sbConfig.url || !sbConfig.key) return;
   try {
     const r = await fetch(`${sbConfig.url}/rest/v1/bujo_sync`, {
       method: 'POST',
@@ -289,7 +248,6 @@ async function pushToCloud() {
 }
 
 async function pullFromCloud(force = false) {
-  if (!sbConfig.url || !sbConfig.key) return;
   setStatus('⚡ Загрузка...');
   try {
     const r = await fetch(`${sbConfig.url}/rest/v1/bujo_sync?id=eq.1&select=data,updated_at`, {
@@ -312,7 +270,7 @@ async function pullFromCloud(force = false) {
     setStatus('⚡ Синхронизировано', 'ok');
   } catch (e) {
     setStatus('⚡ Ошибка', 'error');
-    alert('Ошибка Supabase: ' + e.message);
+    console.error(e);
   }
 }
 function refreshUI() {
@@ -611,12 +569,9 @@ function escapeHtml(t) {
 }
 
 refreshUI();
-if (sbConfig.url && sbConfig.key) {
-  document.getElementById('syncNowBtn').classList.remove('hidden');
-  pullFromCloud();
-}
+pullFromCloud();
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && sbConfig.url && sbConfig.key) pullFromCloud();
+  if (!document.hidden) pullFromCloud();
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 </script>
