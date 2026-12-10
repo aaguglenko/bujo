@@ -492,20 +492,29 @@ function renderCollections() {
   const box = document.getElementById('collectionsList');
   box.innerHTML = '';
   data.collections.forEach(c => {
-    const total = c.items.length;
-    const done = c.items.filter(x => x.done).length;
+    const isHeader = txt => txt.startsWith('---') || txt.startsWith('[');
+    const lessons = c.items.filter(x => !isHeader(x.text));
+    const total = lessons.length;
+    const done = lessons.filter(x => x.done).length;
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     const progressHtml = total > 0 ? `<div style="margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-bottom:3px">
-        <span>Прогресс</span><span>${done} / ${total} (${pct}%)</span>
+        <span>Прогресс по урокам</span><span>${done} / ${total} (${pct}%)</span>
       </div>
       <div class="bar-bg" style="height:6px"><div class="bar-fill" style="width:${pct}%"></div></div>
     </div>` : '';
-    let list = c.items.map(x => `<li class="entry-item ${x.done ? 'done' : ''}" style="padding:6px 4px">
-      <div class="bullet-icon" style="width:22px;height:22px;font-size:1rem" onclick="toggleColItem(${c.id}, ${x.id})">${x.done ? '×' : '•'}</div>
-      <div class="entry-text" style="font-size:.9rem">${escapeHtml(x.text)}</div>
-      <button class="icon-btn no-print" onclick="delColItem(${c.id}, ${x.id})">✕</button>
-    </li>`).join('');
+    let list = c.items.map(x => {
+      if (isHeader(x.text)) {
+        const cleanTitle = x.text.replace(/^---+\s*|\s*---+$/g, '').replace(/^\[|\]$/g, '');
+        const isSprint = x.text.startsWith('---');
+        return `<li style="padding:${isSprint ? '12px 4px 4px' : '6px 4px 2px'};font-weight:${isSprint ? '800' : '600'};font-size:${isSprint ? '.9rem' : '.82rem'};color:${isSprint ? 'var(--accent)' : 'var(--text-muted)'};list-style:none">${escapeHtml(cleanTitle)}</li>`;
+      }
+      return `<li class="entry-item ${x.done ? 'done' : ''}" style="padding:5px 4px">
+        <div class="bullet-icon" style="width:22px;height:22px;font-size:1rem" onclick="toggleColItem(${c.id}, ${x.id})">${x.done ? '×' : '•'}</div>
+        <div class="entry-text" style="font-size:.9rem">${escapeHtml(x.text)}</div>
+        <button class="icon-btn no-print" onclick="delColItem(${c.id}, ${x.id})">✕</button>
+      </li>`;
+    }).join('');
     box.innerHTML += `<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px">
       <div class="section-title" style="font-size:1rem;margin-bottom:8px">
         <span>${escapeHtml(c.title)}</span>
